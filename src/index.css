@@ -4,6 +4,6 @@
   html,
   body,
   #root {
-    @apply size-full;
+    @apply size-full bg-amber-50;
   }
 }

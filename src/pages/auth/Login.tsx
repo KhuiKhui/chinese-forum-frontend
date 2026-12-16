@@ -1,52 +1,114 @@
-import { Formik, Form, Field, ErrorMessage } from 'formik';
-import { authenticate } from '../../api/endpoints';
+import { useFormik } from 'formik';
+import { login } from '../../api/auth';
 import { useNavigate } from 'react-router';
 import Button from '@mui/material/Button';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
+import TextField from '@mui/material/TextField';
+import * as yup from 'yup';
+import { useState } from 'react';
+import InputAdornment from '@mui/material/InputAdornment';
+import IconButton from '@mui/material/IconButton';
+import Visibility from '@mui/icons-material/Visibility';
+import VisibilityOff from '@mui/icons-material/VisibilityOff';
+import OutlinedInput from '@mui/material/OutlinedInput';
+import InputLabel from '@mui/material/InputLabel';
+import FormControl from '@mui/material/FormControl';
+import FormHelperText from '@mui/material/FormHelperText';
+
+const validationSchema = yup.object({
+  username: yup
+    .string()
+    .matches(/^[a-z0-9_]+$/, 'Only letters, numbers, and underscores allowed')
+    .required('Username is required'),
+  password: yup
+    .string()
+    .min(8, 'Password should be of minimum 8 characters length')
+    .required('Password is required'),
+});
 
 export default function Login() {
   const navigate = useNavigate();
-  return (
-    <Formik
-      initialValues={{ username: '', password: '' }}
-      validate={(values) => {
-        const errors: { username?: string } = {};
-        if (!values.username) {
-          errors.username = 'Required';
-        } else if (!/^[A-Z0-9._%+-]/i.test(values.username)) {
-          errors.username = 'Invalid email address';
-        }
-        return errors;
-      }}
-      onSubmit={(values, { setSubmitting }) => {
-        authenticate(values.username, values.password);
+  const formik = useFormik({
+    initialValues: {
+      username: '',
+      password: '',
+    },
+    validationSchema: validationSchema,
+    onSubmit: async (values) => {
+      if (await login(values.username, values.password)) {
         navigate('/');
-        // setTimeout(() => {
-        //   alert(JSON.stringify(values, null, 2));
-        //   setSubmitting(false);
-        // }, 400);
-      }}
-    >
-      {({ isSubmitting }) => (
-        <Form className="flex flex-col items-center gap-4 rounded-md border-2 border-gray-500 p-4">
-          <span className="font-bold">Login</span>
-          <Field
+      }
+    },
+  });
+  const [showPassword, setShowPassword] = useState(false);
+
+  return (
+    <Card className="p-8" raised variant="outlined" sx={{ width: 350 }}>
+      <CardContent className="flex size-full flex-col items-center gap-8">
+        <Typography className="font-bold" variant="h6">
+          Login
+        </Typography>
+        <form
+          className="flex size-full flex-col items-center gap-8 text-wrap"
+          onSubmit={formik.handleSubmit}
+        >
+          <TextField
+            className="size-full"
             type="text"
             name="username"
-            className="border-2 border-black"
+            id="outlined-basic"
+            label="Username"
+            variant="outlined"
+            value={formik.values.username}
+            onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
+            error={formik.touched.username && Boolean(formik.errors.username)}
+            helperText={formik.touched.username && formik.errors.username}
           />
-          <ErrorMessage name="username" component="div" />
-          <Field
-            type="password"
-            name="password"
-
-            className="border-2 border-black"
-          />
-          <ErrorMessage name="password" component="div" />
-          <Button variant="contained" type="submit" disabled={isSubmitting}>
+          <FormControl
+            variant="outlined"
+            error={formik.touched.password && Boolean(formik.errors.password)}
+          >
+            <InputLabel htmlFor="login-pw">Password</InputLabel>
+            <OutlinedInput
+              itemID="login-pw"
+              type={showPassword ? 'text' : 'password'}
+              name="password"
+              id="outlined-basic"
+              label="Password"
+              value={formik.values.password}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              aria-describedby="login-pw-error"
+              endAdornment={
+                <InputAdornment position="end">
+                  <IconButton
+                    aria-label={
+                      showPassword
+                        ? 'hide the password'
+                        : 'display the password'
+                    }
+                    onClick={() => {
+                      setShowPassword((show) => !show);
+                    }}
+                    edge="end"
+                  >
+                    {showPassword ? <VisibilityOff /> : <Visibility />}
+                  </IconButton>
+                </InputAdornment>
+              }
+            />
+            <FormHelperText id="login-pw-error">
+              {formik.errors.password}
+            </FormHelperText>
+          </FormControl>
+          <Button variant="contained" type="submit">
             Submit
           </Button>
-        </Form>
-      )}
-    </Formik>
+        </form>
+      </CardContent>
+    </Card>
   );
 }
