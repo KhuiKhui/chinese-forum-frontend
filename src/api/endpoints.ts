@@ -30,3 +30,11 @@ export async function authenticate(username: string, password: string) {
 
   localStorage.setItem('jwt', data.signedToken);
 }
+
+export async function getTopics() {
+  const response = await axios.get('http://localhost:8000/');
+
+  const { data } = unpack(response.data);
+
+  localStorage.setItem('topics', JSON.stringify(data));
+}
