@@ -3,7 +3,7 @@ import AccountCircle from '@mui/icons-material/AccountCircle';
 import MenuItem from '@mui/material/MenuItem';
 import Menu from '@mui/material/Menu';
 import { useState } from 'react';
-import Link from '@mui/material/Link';
+import { Link } from 'react-router';
 export default function Profile() {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
@@ -49,10 +49,10 @@ export default function Profile() {
         </div>
       ) : (
         <div className="flex items-center justify-center gap-6 font-bold">
-          <Link underline="hover" className="text-white" href="/signup">
+          <Link className="text-white hover:underline" to="/signup">
             Sign up
           </Link>
-          <Link underline="hover" className="text-white" href="/login">
+          <Link className="text-white hover:underline" to="/login">
             Login
           </Link>
         </div>

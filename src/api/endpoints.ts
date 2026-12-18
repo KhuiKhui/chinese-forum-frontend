@@ -1,14 +1,8 @@
-import axios, { isCancel, AxiosError } from 'axios';
-
-// export async function getUsers() {
-//   const response = await axios.get('http://localhost:8000/users');
-//
-//   console.log(response.data);
-// }
+import axios from 'axios';
 
 export interface Payload {
   meta: string;
-  data: Record<string, string>;
+  data: Record<string, string> | Record<string, string>[];
 }
 
 export interface Response {
@@ -18,7 +12,8 @@ export interface Response {
 }
 
 export function unpack(response: Response) {
-  return { ...response, data: response.payload.data };
+  const unpackedData = response.payload.data;
+  return { ...response, data: unpackedData };
 }
 
 export async function authenticate(username: string, password: string) {
@@ -27,14 +22,18 @@ export async function authenticate(username: string, password: string) {
     password: password,
   });
   const { data } = unpack(response.data);
-
-  localStorage.setItem('jwt', data.signedToken);
+  if (Array.isArray(data)) {
+    localStorage.setItem('jwt', data[0].signedToken);
+  } else {
+    localStorage.setItem('jwt', data.signedToken);
+  }
 }
 
 export async function getTopics() {
   const response = await axios.get('http://localhost:8000/');
 
   const { data } = unpack(response.data);
+  if (!Array.isArray(data)) return Error('Faulty');
 
   localStorage.setItem('topics', JSON.stringify(data));
 }

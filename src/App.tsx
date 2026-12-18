@@ -50,7 +50,7 @@ const theme = createTheme({
 
 function App() {
   return (
-    <div className="size-full">
+    <div className="size-full overflow-hidden">
       <ThemeProvider theme={theme}>
         <RouterProvider router={router} />;
       </ThemeProvider>

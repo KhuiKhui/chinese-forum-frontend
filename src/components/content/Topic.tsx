@@ -1,26 +1,22 @@
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Typography from '@mui/material/Typography';
-import Link from '@mui/material/Link';
-
-interface TopicProps {
-  title: string;
-  description: string;
-  handle: string;
-  numberOfPosts: number;
-  id: number;
-}
+import type TopicData from '../../models/topic';
+import { Link } from 'react-router';
 
 export default function Topic({
   title,
   description,
   handle,
-  numberOfPosts,
-}: TopicProps) {
+  post_count,
+}: TopicData) {
   return (
-    <div className="w-full cursor-pointer hover:scale-101">
-      <Link underline="none" href={`/z/${handle}`}>
-        <Card variant="outlined">
+    <div className="w-full cursor-pointer">
+      <Link to={`/z/${handle}`}>
+        <Card
+          variant="outlined"
+          className="transition-all duration-50 hover:bg-slate-50"
+        >
           <CardContent>
             <Typography variant="h5" component="div">
               {title}
@@ -32,7 +28,7 @@ export default function Topic({
               gutterBottom
               sx={{ color: 'text.secondary', fontSize: 14 }}
             >
-              Posts: {numberOfPosts}
+              Posts: {post_count}
             </Typography>
           </CardContent>
         </Card>
