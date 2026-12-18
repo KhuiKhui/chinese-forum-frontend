@@ -19,7 +19,7 @@ export default function Topic({
 }: TopicProps) {
   return (
     <div className="w-full cursor-pointer hover:scale-101">
-      <Link underline="none" href={`/${handle}`}>
+      <Link underline="none" href={`/z/${handle}`}>
         <Card variant="outlined">
           <CardContent>
             <Typography variant="h5" component="div">

@@ -11,7 +11,7 @@ export default function NavBar() {
       <AppBar position="static" className="h-full bg-red-500">
         <Toolbar className="flex h-full items-center justify-between">
           <Typography variant="h6" component="div" className="font-bold">
-            Hanzi
+            Hanzi Market
           </Typography>
           <Search />
           <Profile />

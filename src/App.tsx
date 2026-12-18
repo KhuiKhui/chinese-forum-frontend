@@ -5,12 +5,28 @@ import { RouterProvider } from 'react-router';
 import MainLayout from './pages/MainLayout.tsx';
 import Home from './pages/Home.tsx';
 import AuthLayout from './pages/auth/AuthLayout.tsx';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
+import TopicLayout from './pages/topic/TopicLayout.tsx';
+import TopicPage from './pages/topic/TopicPage.tsx';
 
 const router = createBrowserRouter([
   {
     element: <MainLayout />,
-    children: [{ index: true, element: <Home /> }],
+    children: [
+      { index: true, element: <Home /> },
+      {
+        element: <TopicLayout />,
+        path: '/z',
+        children: [
+          {
+            path: ':handle',
+            element: <TopicPage />,
+          },
+        ],
+      },
+    ],
   },
+
   {
     element: <AuthLayout />,
     children: [
@@ -26,8 +42,20 @@ const router = createBrowserRouter([
   },
 ]);
 
+const theme = createTheme({
+  typography: {
+    fontFamily: 'Ubuntu',
+  },
+});
+
 function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <div className="size-full">
+      <ThemeProvider theme={theme}>
+        <RouterProvider router={router} />;
+      </ThemeProvider>
+    </div>
+  );
 }
 
 export default App;

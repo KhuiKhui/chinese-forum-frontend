@@ -38,3 +38,11 @@ export async function getTopics() {
 
   localStorage.setItem('topics', JSON.stringify(data));
 }
+
+export async function getPostsFromHandle(handle: string) {
+  const response = await axios.get(`http://localhost:8000/z/${handle}`);
+
+  const { data } = unpack(response.data);
+
+  localStorage.setItem(handle, JSON.stringify(data));
+}
