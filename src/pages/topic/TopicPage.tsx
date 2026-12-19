@@ -4,6 +4,7 @@ import type PostData from '../../models/post';
 import Typography from '@mui/material/Typography';
 import Post from '../../components/content/Post';
 import { getPostsFromHandle } from '../../api/endpoints';
+import TopicCreationForm from './TopicCreationForm';
 
 export default function TopicPage() {
   const params = useParams();
@@ -22,12 +23,14 @@ export default function TopicPage() {
   }, []);
 
   return (
-    <div className="flex size-full flex-col gap-4">
-      <Typography variant="h5" component="div" className="px-4 font-bold">
-        Welcome to z/{handle}.
-      </Typography>
-
-      <div className="flex size-full flex-col items-center justify-start gap-2 px-4 py-2">
+    <div className="flex size-full flex-col gap-8 px-4">
+      <div className="flex w-full items-center justify-between">
+        <Typography variant="h5" component="div" className="font-bold">
+          Welcome to z/{handle}.
+        </Typography>
+        <TopicCreationForm handle={handle} />
+      </div>
+      <div className="flex size-full flex-col items-center justify-start gap-2 overflow-auto py-2">
         {posts &&
           posts.map((post: PostData) => {
             return <Post key={`Post - ${post.id}`} {...post} />;

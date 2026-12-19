@@ -1,6 +1,5 @@
 import axios from 'axios';
 import type TopicData from '../models/topic';
-import type UserData from '../models/user';
 import type PostData from '../models/post';
 import type CommentData from '../models/comment';
 
@@ -18,20 +17,6 @@ export interface Response<V> {
 export function unpack<V>(response: Response<V>): V {
   const unpackedData = response.payload.data;
   return unpackedData;
-}
-
-export async function authenticate(
-  username: string,
-  password: string,
-): Promise<UserData> {
-  const response = await axios.post('http://localhost:8000/login', {
-    username: username,
-    password: password,
-  });
-
-  const data = unpack<UserData>(response.data);
-
-  return data;
 }
 
 export async function getTopics(): Promise<TopicData[]> {
@@ -72,6 +57,20 @@ export async function getCommentsFromPostID(
   );
 
   const data = unpack<CommentData[]>(response.data);
+
+  return data;
+}
+
+export async function addPost(handle: string, title: string, body: string) {
+  const response = await axios.post(`http://localhost:8000/z/${handle}`, {
+    title: title,
+    body: body,
+    topic_handle: handle,
+    user_id: parseInt(localStorage.getItem('userID')!),
+    signedToken: localStorage.getItem('signedToken'),
+  });
+
+  const data = unpack<PostData>(response.data);
 
   return data;
 }

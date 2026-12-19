@@ -1,10 +1,25 @@
 import axios from 'axios';
 import { unpack } from './endpoints';
+import type UserData from '../models/user';
 
 export interface AuthData {
   id: number;
   username: string;
   signedToken: string;
+}
+
+export async function authenticate(
+  username: string,
+  password: string,
+): Promise<UserData> {
+  const response = await axios.post('http://localhost:8000/login', {
+    username: username,
+    password: password,
+  });
+
+  const data = unpack<UserData>(response.data);
+
+  return data;
 }
 
 export async function login(
@@ -31,6 +46,7 @@ export async function login(
   if (!data) {
     localStorage.removeItem('jwt');
   } else {
+    localStorage.setItem('userID', data.id.toString());
     localStorage.setItem('username', data.username);
     localStorage.setItem('jwt', data.signedToken);
     localStorage.setItem('isLoggedIn', 'true');
@@ -63,6 +79,7 @@ export async function signup(
   if (!data) {
     localStorage.removeItem('jwt');
   } else {
+    localStorage.setItem('userID', data.id.toString());
     localStorage.setItem('username', data.username);
     localStorage.setItem('jwt', data.signedToken);
     localStorage.setItem('isLoggedIn', 'true');
@@ -71,8 +88,6 @@ export async function signup(
   return data;
 }
 
-export async function logout() {
-  localStorage.removeItem('username');
-  localStorage.removeItem('jwt');
-  localStorage.removeItem('isLoggedIn');
+export function logout() {
+  localStorage.clear();
 }
