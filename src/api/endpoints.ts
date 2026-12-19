@@ -1,47 +1,77 @@
 import axios from 'axios';
+import type TopicData from '../models/topic';
+import type UserData from '../models/user';
+import type PostData from '../models/post';
+import type CommentData from '../models/comment';
 
-export interface Payload {
+export interface Payload<V> {
   meta: string;
-  data: Record<string, string> | Record<string, string>[];
+  data: V;
 }
 
-export interface Response {
-  payload: Payload;
+export interface Response<V> {
+  payload: Payload<V>;
   messages: string[];
   errorCode: number;
 }
 
-export function unpack(response: Response) {
+export function unpack<V>(response: Response<V>): V {
   const unpackedData = response.payload.data;
-  return { ...response, data: unpackedData };
+  return unpackedData;
 }
 
-export async function authenticate(username: string, password: string) {
+export async function authenticate(
+  username: string,
+  password: string,
+): Promise<UserData> {
   const response = await axios.post('http://localhost:8000/login', {
     username: username,
     password: password,
   });
-  const { data } = unpack(response.data);
-  if (Array.isArray(data)) {
-    localStorage.setItem('jwt', data[0].signedToken);
-  } else {
-    localStorage.setItem('jwt', data.signedToken);
-  }
+
+  const data = unpack<UserData>(response.data);
+
+  return data;
 }
 
-export async function getTopics() {
+export async function getTopics(): Promise<TopicData[]> {
   const response = await axios.get('http://localhost:8000/');
 
-  const { data } = unpack(response.data);
-  if (!Array.isArray(data)) return Error('Faulty');
+  const data = unpack<TopicData[]>(response.data);
 
-  localStorage.setItem('topics', JSON.stringify(data));
+  return data;
 }
 
-export async function getPostsFromHandle(handle: string) {
+export async function getPostsFromHandle(handle: string): Promise<PostData[]> {
   const response = await axios.get(`http://localhost:8000/z/${handle}`);
 
-  const { data } = unpack(response.data);
+  const data = unpack<PostData[]>(response.data);
 
-  localStorage.setItem(handle, JSON.stringify(data));
+  return data;
+}
+
+export async function getPostFromID(
+  handle: string,
+  postID: number,
+): Promise<PostData> {
+  const response = await axios.get(
+    `http://localhost:8000/z/${handle}/${postID}`,
+  );
+
+  const data = unpack<PostData>(response.data);
+
+  return data;
+}
+
+export async function getCommentsFromPostID(
+  handle: string,
+  postID: number,
+): Promise<CommentData[]> {
+  const response = await axios.get(
+    `http://localhost:8000/z/${handle}/${postID}/comments`,
+  );
+
+  const data = unpack<CommentData[]>(response.data);
+
+  return data;
 }

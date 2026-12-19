@@ -1,5 +1,5 @@
 import type PostData from '../../models/post';
-import Link from '@mui/material/Link';
+import { Link } from 'react-router';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Typography from '@mui/material/Typography';
@@ -9,12 +9,11 @@ export default function Post({
   topic_handle,
   title,
   body,
-  user_id,
-  status,
+  comment_count,
 }: PostData) {
   return (
     <div className="w-full cursor-pointer">
-      <Link underline="none" href={`/z/${topic_handle}/comments`}>
+      <Link to={`/z/${topic_handle}/${id}/comments`}>
         <Card
           variant="outlined"
           className="transition-all duration-50 hover:bg-slate-50"
@@ -33,7 +32,7 @@ export default function Post({
               gutterBottom
               sx={{ color: 'text.secondary', fontSize: 14 }}
             >
-              Comments: {0}
+              Comments: {comment_count}
             </Typography>
           </CardContent>
         </Card>

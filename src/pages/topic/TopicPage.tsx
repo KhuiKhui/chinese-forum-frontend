@@ -11,12 +11,11 @@ export default function TopicPage() {
   const [posts, setPosts] = useState<PostData[]>([]);
   useEffect(() => {
     async function fetchPosts() {
-      await getPostsFromHandle(handle);
-      const fetchedPosts = localStorage.getItem(handle);
+      const fetchedPosts = await getPostsFromHandle(handle);
       if (!fetchedPosts) {
         return;
       }
-      setPosts(JSON.parse(fetchedPosts));
+      setPosts(fetchedPosts);
     }
 
     fetchPosts();
@@ -30,7 +29,7 @@ export default function TopicPage() {
 
       <div className="flex size-full flex-col items-center justify-start gap-2 px-4 py-2">
         {posts &&
-          posts.map((post) => {
+          posts.map((post: PostData) => {
             return <Post key={`Post - ${post.id}`} {...post} />;
           })}
       </div>

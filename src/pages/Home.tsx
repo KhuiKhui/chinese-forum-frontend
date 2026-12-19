@@ -7,13 +7,12 @@ export default function Home() {
   const [topics, setTopics] = useState<TopicData[]>([]);
   useEffect(() => {
     async function fetchTopics() {
-      await getTopics();
-      const fetchedtopics = localStorage.getItem('topics');
+      const fetchedtopics = await getTopics();
       if (!fetchedtopics) {
         return;
       }
 
-      setTopics(JSON.parse(fetchedtopics));
+      setTopics(fetchedtopics);
     }
 
     fetchTopics();
@@ -28,7 +27,7 @@ export default function Home() {
       <div className="flex size-full flex-col items-center justify-start gap-2 px-4 py-2">
         {topics &&
           topics.map((topic) => (
-            <Topic key={`Topic - ${topic.id}`} {...topic} />
+            <Topic key={`Topic - ${topic.handle}`} {...topic} />
           ))}
       </div>
     </div>

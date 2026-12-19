@@ -8,6 +8,8 @@ import AuthLayout from './pages/auth/AuthLayout.tsx';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import TopicLayout from './pages/topic/TopicLayout.tsx';
 import TopicPage from './pages/topic/TopicPage.tsx';
+import PostPage from './pages/post/PostPage.tsx';
+import PostLayout from './pages/post/PostLayout.tsx';
 
 const router = createBrowserRouter([
   {
@@ -21,6 +23,17 @@ const router = createBrowserRouter([
           {
             path: ':handle',
             element: <TopicPage />,
+            children: [],
+          },
+        ],
+      },
+      {
+        element: <PostLayout />,
+        path: '/z/:handle/:postID',
+        children: [
+          {
+            path: 'comments',
+            element: <PostPage />,
           },
         ],
       },
