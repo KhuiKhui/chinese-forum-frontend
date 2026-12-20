@@ -50,10 +50,10 @@ export default function PostPage() {
       body: '',
     },
     validationSchema: validationSchema,
-    onSubmit: (values) => {
-      addComment(handle, values.body, postID);
+    onSubmit: async (values) => {
       formik.resetForm();
-      // window.location.reload();
+      await addComment(handle, values.body, postID);
+      window.location.reload();
     },
   });
 

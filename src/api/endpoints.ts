@@ -69,7 +69,7 @@ export async function addPost(handle: string, title: string, body: string) {
 
     {
       headers: {
-        Cookie: `signedToken=${localStorage.getItem('jwt')}`,
+        Cookie: `signedToken=${localStorage.getItem('jwt')}; HttpOnly; SameSite=Lax`,
       },
     },
   );
@@ -81,7 +81,7 @@ export async function addPost(handle: string, title: string, body: string) {
 
 export async function addComment(handle: string, body: string, postID: number) {
   const response = await api.post(
-    `/z/${handle}/comments`,
+    `/z/${handle}/${postID}/comments`,
     {
       body: body,
       user_id: parseInt(localStorage.getItem('userID')!),
@@ -89,7 +89,7 @@ export async function addComment(handle: string, body: string, postID: number) {
     },
     {
       headers: {
-        Cookie: `${localStorage.getItem('jwt')}; HttpOnly; SameSite=Lax`,
+        Cookie: `signedToken=${localStorage.getItem('jwt')}; HttpOnly; SameSite=Lax`,
       },
     },
   );
