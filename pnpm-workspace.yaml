@@ -1,0 +1,5 @@
+minimumReleaseAgeExclude:
+  - react-redux@9.3.2
+permissions:
+  '@reduxjs/toolkit':
+    skills: false

@@ -1,7 +1,7 @@
-import axios from 'axios';
 import type TopicData from '../models/topic';
 import type PostData from '../models/post';
 import type CommentData from '../models/comment';
+import { api } from './instance';
 
 export interface Payload<V> {
   meta: string;
@@ -20,7 +20,7 @@ export function unpack<V>(response: Response<V>): V {
 }
 
 export async function getTopics(): Promise<TopicData[]> {
-  const response = await axios.get('http://localhost:8000/');
+  const response = await api.get('/');
 
   const data = unpack<TopicData[]>(response.data);
 
@@ -28,7 +28,7 @@ export async function getTopics(): Promise<TopicData[]> {
 }
 
 export async function getPostsFromHandle(handle: string): Promise<PostData[]> {
-  const response = await axios.get(`http://localhost:8000/z/${handle}`);
+  const response = await api.get(`/z/${handle}`);
 
   const data = unpack<PostData[]>(response.data);
 
@@ -39,9 +39,7 @@ export async function getPostFromID(
   handle: string,
   postID: number,
 ): Promise<PostData> {
-  const response = await axios.get(
-    `http://localhost:8000/z/${handle}/${postID}`,
-  );
+  const response = await api.get(`/z/${handle}/${postID}`);
 
   const data = unpack<PostData>(response.data);
 
@@ -52,9 +50,7 @@ export async function getCommentsFromPostID(
   handle: string,
   postID: number,
 ): Promise<CommentData[]> {
-  const response = await axios.get(
-    `http://localhost:8000/z/${handle}/${postID}/comments`,
-  );
+  const response = await api.get(`/z/${handle}/${postID}/comments`);
 
   const data = unpack<CommentData[]>(response.data);
 
@@ -62,13 +58,22 @@ export async function getCommentsFromPostID(
 }
 
 export async function addPost(handle: string, title: string, body: string) {
-  const response = await axios.post(`http://localhost:8000/z/${handle}`, {
-    title: title,
-    body: body,
-    topic_handle: handle,
-    user_id: parseInt(localStorage.getItem('userID')!),
-    signedToken: localStorage.getItem('signedToken'),
-  });
+  const response = await api.post(
+    `/z/${handle}`,
+    {
+      title: title,
+      body: body,
+      topic_handle: handle,
+      user_id: parseInt(localStorage.getItem('userID')!),
+      signedToken: localStorage.getItem('signedToken'),
+    },
+
+    {
+      headers: {
+        Cookie: `${localStorage.getItem('signeedToken')}; HttpOnly; SameSite=Lax`,
+      },
+    },
+  );
 
   const data = unpack<PostData>(response.data);
 

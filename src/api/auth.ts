@@ -1,6 +1,6 @@
-import axios from 'axios';
 import { unpack } from './endpoints';
 import type UserData from '../models/user';
+import { api } from './instance';
 
 export interface AuthData {
   id: number;
@@ -12,7 +12,7 @@ export async function authenticate(
   username: string,
   password: string,
 ): Promise<UserData> {
-  const response = await axios.post('http://localhost:8000/login', {
+  const response = await api.post('/login', {
     username: username,
     password: password,
   });
@@ -26,7 +26,7 @@ export async function login(
   username: string,
   password: string,
 ): Promise<AuthData> {
-  const response = await axios.post('http://localhost:8000/login', {
+  const response = await api.post('/login', {
     username: username,
     password: password,
   });
@@ -41,6 +41,8 @@ export async function login(
   //   console.log(error.config);
   // });
 
+  const token: string = response.headers['authorization'].split(' ')[1];
+
   const data = unpack<AuthData>(response.data);
 
   if (!data) {
@@ -48,7 +50,7 @@ export async function login(
   } else {
     localStorage.setItem('userID', data.id.toString());
     localStorage.setItem('username', data.username);
-    localStorage.setItem('jwt', data.signedToken);
+    localStorage.setItem('jwt', token);
     localStorage.setItem('isLoggedIn', 'true');
   }
 
@@ -59,7 +61,7 @@ export async function signup(
   username: string,
   password: string,
 ): Promise<AuthData> {
-  const response = await axios.post('http://localhost:8000/signup', {
+  const response = await api.post('/signup', {
     username: username,
     password: password,
   });
@@ -74,6 +76,8 @@ export async function signup(
   //   console.log(error.config);
   // });
 
+  const token: string = response.headers['authorization'].split(' ')[1];
+
   const data = unpack<AuthData>(response.data);
 
   if (!data) {
@@ -81,7 +85,7 @@ export async function signup(
   } else {
     localStorage.setItem('userID', data.id.toString());
     localStorage.setItem('username', data.username);
-    localStorage.setItem('jwt', data.signedToken);
+    localStorage.setItem('jwt', token);
     localStorage.setItem('isLoggedIn', 'true');
   }
 
