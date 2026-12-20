@@ -37,9 +37,9 @@ export default function TopicCreationForm({ handle }: { handle: string }) {
       body: '',
     },
     validationSchema: validationSchema,
-    onSubmit: (values) => {
+    onSubmit: async (values) => {
       handleClose();
-      addPost(handle, values.title, values.body);
+      await addPost(handle, values.title, values.body);
       window.location.reload();
     },
   });

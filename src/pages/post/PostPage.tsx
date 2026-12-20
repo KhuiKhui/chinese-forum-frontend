@@ -1,13 +1,19 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
-import { getCommentsFromPostID, getPostFromID } from '../../api/endpoints';
+import {
+  addComment,
+  getCommentsFromPostID,
+  getPostFromID,
+} from '../../api/endpoints';
 import Comment from '../../components/content/Comment';
 import type CommentData from '../../models/comment';
 import type PostData from '../../models/post';
-import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import Typography from '@mui/material/Typography';
+import TextField from '@mui/material/TextField';
+import Button from '@mui/material/Button';
+import { useFormik } from 'formik';
+import * as yup from 'yup';
 import Divider from '@mui/material/Divider';
-import Chip from '@mui/material/Chip';
 
 export default function PostPage() {
   const params = useParams();
@@ -35,8 +41,24 @@ export default function PostPage() {
     fetchPostFromID();
   }, []);
 
+  const validationSchema = yup.object({
+    body: yup.string(),
+  });
+
+  const formik = useFormik({
+    initialValues: {
+      body: '',
+    },
+    validationSchema: validationSchema,
+    onSubmit: (values) => {
+      addComment(handle, values.body, postID);
+      formik.resetForm();
+      // window.location.reload();
+    },
+  });
+
   return (
-    <div className="flex size-full flex-col gap-8 px-4 py-2">
+    <div className="flex size-full flex-col gap-4 px-4 py-2">
       {currentPost && (
         <div className="flex min-h-36 w-full flex-col justify-between">
           <div className="block">
@@ -55,13 +77,42 @@ export default function PostPage() {
           </Typography>
         </div>
       )}
-      <Divider variant="middle" component="div" className="my-2">
-        <ArrowDownwardIcon className="size-8 rounded-full bg-slate-50 p-2" />
-      </Divider>
-      <div className="flex size-full flex-col items-center justify-start gap-2">
-        <Typography variant="h6" component="div" className="self-start">
-          Comments
-        </Typography>
+      <Divider variant="fullWidth" />
+      <form
+        onSubmit={formik.handleSubmit}
+        id="comment-form"
+        className="flex w-full items-center justify-between gap-4"
+      >
+        <TextField
+          autoFocus
+          required
+          fullWidth
+          multiline
+          margin="dense"
+          type="text"
+          label="What do you think?"
+          name="body"
+          id="comment-body"
+          variant="standard"
+          value={formik.values.body}
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          error={formik.touched.body && Boolean(formik.errors.body)}
+          // helperText={formik.touched.body && formik.errors.body}
+        />
+        <Button
+          disabled={!formik.values.body.trim()}
+          type="submit"
+          variant="contained"
+          form="comment-form"
+        >
+          Comment
+        </Button>
+      </form>
+      <Typography variant="h6" component="div" className="self-start">
+        Comments
+      </Typography>
+      <div className="flex size-full flex-col items-center justify-start gap-2 overflow-auto">
         {comments &&
           comments.map((comment: CommentData) => {
             return <Comment key={`Comment - ${comment.id}`} {...comment} />;

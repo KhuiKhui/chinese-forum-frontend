@@ -65,17 +65,36 @@ export async function addPost(handle: string, title: string, body: string) {
       body: body,
       topic_handle: handle,
       user_id: parseInt(localStorage.getItem('userID')!),
-      signedToken: localStorage.getItem('signedToken'),
     },
 
     {
       headers: {
-        Cookie: `${localStorage.getItem('signeedToken')}; HttpOnly; SameSite=Lax`,
+        Cookie: `signedToken=${localStorage.getItem('jwt')}`,
       },
     },
   );
 
   const data = unpack<PostData>(response.data);
+
+  return data;
+}
+
+export async function addComment(handle: string, body: string, postID: number) {
+  const response = await api.post(
+    `/z/${handle}/comments`,
+    {
+      body: body,
+      user_id: parseInt(localStorage.getItem('userID')!),
+      post_id: postID,
+    },
+    {
+      headers: {
+        Cookie: `${localStorage.getItem('jwt')}; HttpOnly; SameSite=Lax`,
+      },
+    },
+  );
+
+  const data = unpack<CommentData>(response.data);
 
   return data;
 }
