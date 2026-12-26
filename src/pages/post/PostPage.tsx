@@ -1,19 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
-import {
-  addComment,
-  getCommentsFromPostID,
-  getPostFromID,
-} from '../../api/endpoints';
+import { getCommentsFromPostID, getPostFromID } from '../../api/endpoints';
 import Comment from '../../components/content/Comment';
 import type CommentData from '../../models/comment';
 import type PostData from '../../models/post';
 import Typography from '@mui/material/Typography';
-import TextField from '@mui/material/TextField';
-import Button from '@mui/material/Button';
-import { useFormik } from 'formik';
-import * as yup from 'yup';
 import Divider from '@mui/material/Divider';
+import PostCreationForm from './PostCreationForm';
 
 export default function PostPage() {
   const params = useParams();
@@ -21,6 +14,7 @@ export default function PostPage() {
   const postID = parseInt(params.postID!);
   const [comments, setComments] = useState<CommentData[]>([]);
   const [currentPost, setCurrentPost] = useState<PostData>();
+
   useEffect(() => {
     async function fetchComments() {
       const fetchedComments = await getCommentsFromPostID(handle, postID);
@@ -40,23 +34,6 @@ export default function PostPage() {
     fetchComments();
     fetchPostFromID();
   }, []);
-
-  const validationSchema = yup.object({
-    body: yup.string(),
-  });
-
-  const formik = useFormik({
-    initialValues: {
-      body: '',
-    },
-    validationSchema: validationSchema,
-    onSubmit: async (values) => {
-      formik.resetForm();
-      await addComment(handle, values.body, postID);
-      window.location.reload();
-    },
-  });
-
   return (
     <div className="flex size-full flex-col gap-4 px-4 py-2">
       {currentPost && (
@@ -78,37 +55,8 @@ export default function PostPage() {
         </div>
       )}
       <Divider variant="fullWidth" />
-      <form
-        onSubmit={formik.handleSubmit}
-        id="comment-form"
-        className="flex w-full items-center justify-between gap-4"
-      >
-        <TextField
-          autoFocus
-          required
-          fullWidth
-          multiline
-          margin="dense"
-          type="text"
-          label="What do you think?"
-          name="body"
-          id="comment-body"
-          variant="standard"
-          value={formik.values.body}
-          onChange={formik.handleChange}
-          onBlur={formik.handleBlur}
-          error={formik.touched.body && Boolean(formik.errors.body)}
-          // helperText={formik.touched.body && formik.errors.body}
-        />
-        <Button
-          disabled={!formik.values.body.trim()}
-          type="submit"
-          variant="contained"
-          form="comment-form"
-        >
-          Comment
-        </Button>
-      </form>
+      <PostCreationForm handle={handle} postID={postID} />
+
       <Typography variant="h6" component="div" className="self-start">
         Comments
       </Typography>

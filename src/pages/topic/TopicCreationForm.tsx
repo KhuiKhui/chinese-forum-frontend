@@ -11,6 +11,7 @@ import { useState } from 'react';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { addPost } from '../../api/endpoints';
+import Tooltip from '@mui/material/Tooltip';
 
 export default function TopicCreationForm({ handle }: { handle: string }) {
   const [open, setOpen] = useState(false);
@@ -43,21 +44,27 @@ export default function TopicCreationForm({ handle }: { handle: string }) {
       window.location.reload();
     },
   });
-  const isLoggedIn = localStorage.getItem('isLoggedIn');
+  const isLoggedIn = Boolean(localStorage.getItem('isLoggedIn'));
 
   return (
     <>
-      <Fab
-        variant="extended"
-        color="primary"
-        aria-label="create new post"
-        size="medium"
-        onClick={handleClickOpen}
-        disabled={!isLoggedIn}
+      <Tooltip
+        title={isLoggedIn ? 'Create a new post...' : 'Log in to post...'}
       >
-        <AddIcon sx={{ mr: 1 }} />
-        Create new Post
-      </Fab>
+        <span>
+          <Fab
+            variant="extended"
+            color="primary"
+            aria-label="create new post"
+            size="medium"
+            onClick={handleClickOpen}
+            disabled={!isLoggedIn}
+          >
+            <AddIcon sx={{ mr: 1 }} />
+            Create new Post
+          </Fab>
+        </span>
+      </Tooltip>
       <Dialog open={open} onClose={handleClose}>
         <DialogTitle>Create new Post</DialogTitle>
         <DialogContent>

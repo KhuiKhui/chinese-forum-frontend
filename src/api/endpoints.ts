@@ -58,21 +58,12 @@ export async function getCommentsFromPostID(
 }
 
 export async function addPost(handle: string, title: string, body: string) {
-  const response = await api.post(
-    `/z/${handle}`,
-    {
-      title: title,
-      body: body,
-      topic_handle: handle,
-      user_id: parseInt(localStorage.getItem('userID')!),
-    },
-
-    {
-      headers: {
-        Cookie: `signedToken=${localStorage.getItem('jwt')}; HttpOnly; SameSite=Lax`,
-      },
-    },
-  );
+  const response = await api.post(`/z/${handle}`, {
+    title: title,
+    body: body,
+    topic_handle: handle,
+    user_id: parseInt(localStorage.getItem('userID')!),
+  });
 
   const data = unpack<PostData>(response.data);
 
@@ -80,19 +71,11 @@ export async function addPost(handle: string, title: string, body: string) {
 }
 
 export async function addComment(handle: string, body: string, postID: number) {
-  const response = await api.post(
-    `/z/${handle}/${postID}/comments`,
-    {
-      body: body,
-      user_id: parseInt(localStorage.getItem('userID')!),
-      post_id: postID,
-    },
-    {
-      headers: {
-        Cookie: `signedToken=${localStorage.getItem('jwt')}; HttpOnly; SameSite=Lax`,
-      },
-    },
-  );
+  const response = await api.post(`/z/${handle}/${postID}/comments`, {
+    body: body,
+    user_id: parseInt(localStorage.getItem('userID')!),
+    post_id: postID,
+  });
 
   const data = unpack<CommentData>(response.data);
 

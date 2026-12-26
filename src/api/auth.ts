@@ -41,8 +41,6 @@ export async function login(
   //   console.log(error.config);
   // });
 
-  const token: string = response.headers['authorization'].split(' ')[1];
-
   const data = unpack<AuthData>(response.data);
 
   if (!data) {
@@ -50,7 +48,6 @@ export async function login(
   } else {
     localStorage.setItem('userID', data.id.toString());
     localStorage.setItem('username', data.username);
-    localStorage.setItem('jwt', token);
     localStorage.setItem('isLoggedIn', 'true');
   }
 
@@ -76,8 +73,6 @@ export async function signup(
   //   console.log(error.config);
   // });
 
-  const token: string = response.headers['authorization'].split(' ')[1];
-
   const data = unpack<AuthData>(response.data);
 
   if (!data) {
@@ -85,7 +80,6 @@ export async function signup(
   } else {
     localStorage.setItem('userID', data.id.toString());
     localStorage.setItem('username', data.username);
-    localStorage.setItem('jwt', token);
     localStorage.setItem('isLoggedIn', 'true');
   }
 
