@@ -10,6 +10,7 @@ import TopicLayout from './pages/topic/TopicLayout.tsx';
 import TopicPage from './pages/topic/TopicPage.tsx';
 import PostPage from './pages/post/PostPage.tsx';
 import PostLayout from './pages/post/PostLayout.tsx';
+import './utils/i18n.ts';
 
 const router = createBrowserRouter([
   {

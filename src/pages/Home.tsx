@@ -3,6 +3,7 @@ import Topic from '../components/content/Topic';
 import { useEffect, useState } from 'react';
 import { getTopics } from '../api/endpoints';
 import type TopicData from '../models/topic';
+import { useTranslation } from 'react-i18next';
 export default function Home() {
   const [topics, setTopics] = useState<TopicData[]>([]);
   useEffect(() => {
@@ -17,11 +18,12 @@ export default function Home() {
 
     fetchTopics();
   }, []);
+  const { t } = useTranslation();
 
   return (
     <div className="flex size-full flex-col gap-4">
       <Typography variant="h5" component="div" className="px-4 font-bold">
-        Topics
+        {t('topics')}
       </Typography>
 
       <div className="flex size-full flex-col items-center justify-start gap-2 px-4 py-2">

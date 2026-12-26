@@ -5,8 +5,10 @@ import Typography from '@mui/material/Typography';
 import Search from './Search';
 import Profile from './Profile';
 import { Link } from 'react-router';
+import { useTranslation } from 'react-i18next';
 
 export default function NavBar() {
+  const { t } = useTranslation();
   return (
     <Box sx={{ flexGrow: 1, width: '100%' }}>
       <AppBar position="static" className="h-full bg-red-500">
@@ -17,7 +19,7 @@ export default function NavBar() {
               component="div"
               className="font-bold text-white"
             >
-              Hanzi Market
+              {t('websiteTitle')}
             </Typography>
           </Link>
           <Search />
