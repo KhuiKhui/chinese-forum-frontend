@@ -1,6 +1,5 @@
 export default interface CommentData {
   id: number;
-  title: string;
   body: string;
   user_id: number;
   post_id: number;

@@ -2,6 +2,7 @@ import type TopicData from '../models/topic';
 import type PostData from '../models/post';
 import type CommentData from '../models/comment';
 import { api } from './instance';
+import type UserData from '../models/user';
 
 export interface Payload<V> {
   meta: string;
@@ -17,6 +18,14 @@ export interface Response<V> {
 export function unpack<V>(response: Response<V>): V {
   const unpackedData = response.payload.data;
   return unpackedData;
+}
+
+export async function getUserFromID(userID: number): Promise<UserData> {
+  const response = await api.get(`/users/${userID}`);
+
+  const data = unpack<UserData>(response.data);
+
+  return data;
 }
 
 export async function getTopics(): Promise<TopicData[]> {
