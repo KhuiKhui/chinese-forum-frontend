@@ -7,12 +7,12 @@ export default function Home() {
   const [topics, setTopics] = useState<TopicData[]>([]);
   useEffect(() => {
     async function fetchTopics() {
-      const fetchedtopics = await getTopics();
-      if (!fetchedtopics) {
+      const fetchedTopics = await getTopics();
+      if (!fetchedTopics) {
         return;
       }
 
-      setTopics(fetchedtopics);
+      setTopics(fetchedTopics);
     }
 
     fetchTopics();

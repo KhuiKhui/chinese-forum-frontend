@@ -32,7 +32,7 @@ export default function Post({
               gutterBottom
               sx={{ color: 'text.secondary', fontSize: 14 }}
             >
-              Comments: {comment_count}
+              {comment_count} comments
             </Typography>
           </CardContent>
         </Card>

@@ -1,8 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
-import { getCommentsFromPostID, getPostFromID } from '../../api/endpoints';
+import {
+  getCommentsFromPostID,
+  getPostFromID,
+  getReactionsFromID,
+} from '../../api/endpoints';
 import Comment from '../../components/content/Comment';
 import type CommentData from '../../models/comment';
+import type ReactionData from '../../models/reaction';
 import type PostData from '../../models/post';
 import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
@@ -13,6 +18,7 @@ export default function PostPage() {
   const handle = params.handle!;
   const postID = parseInt(params.postID!);
   const [comments, setComments] = useState<CommentData[]>([]);
+  const [reactions, setReactions] = useState<ReactionData[]>([]);
   const [currentPost, setCurrentPost] = useState<PostData>();
 
   useEffect(() => {
@@ -30,9 +36,18 @@ export default function PostPage() {
       }
       setCurrentPost(fetchedPost);
     }
+    async function fetchReactionsFromID() {
+      const fetchedReactions = await getReactionsFromID(handle, postID);
+      if (!fetchedReactions) {
+        return;
+      }
+      console.log(fetchedReactions);
+      setReactions(fetchedReactions);
+    }
 
-    fetchComments();
+    fetchReactionsFromID();
     fetchPostFromID();
+    fetchComments();
   }, []);
   return (
     <div className="flex size-full flex-col gap-4 px-4 py-2">
@@ -63,7 +78,18 @@ export default function PostPage() {
       <div className="flex size-full flex-col items-center justify-start gap-2 overflow-auto">
         {comments &&
           comments.map((comment: CommentData) => {
-            return <Comment key={`Comment - ${comment.id}`} {...comment} />;
+            return (
+              <Comment
+                key={`Comment - ${comment.id}`}
+                {...comment}
+
+                reaction={
+                  reactions.find(
+                    (reaction) => reaction.comment_id === comment.id,
+                  )?.reaction
+                }
+              />
+            );
           })}
       </div>
     </div>

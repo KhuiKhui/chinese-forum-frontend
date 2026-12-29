@@ -28,7 +28,7 @@ export default function Topic({
               gutterBottom
               sx={{ color: 'text.secondary', fontSize: 14 }}
             >
-              Posts: {post_count}
+              {post_count} posts
             </Typography>
           </CardContent>
         </Card>

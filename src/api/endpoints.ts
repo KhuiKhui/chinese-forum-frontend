@@ -3,6 +3,7 @@ import type PostData from '../models/post';
 import type CommentData from '../models/comment';
 import { api } from './instance';
 import type UserData from '../models/user';
+import type ReactionData from '../models/reaction';
 
 export interface Payload<V> {
   meta: string;
@@ -87,6 +88,97 @@ export async function addComment(handle: string, body: string, postID: number) {
   });
 
   const data = unpack<CommentData>(response.data);
+
+  return data;
+}
+
+export async function upvote(
+  handle: string,
+  postID: number,
+  commentID: number,
+) {
+  const response = await api.put(
+    `/z/${handle}/${postID}/comments/upvote`,
+    {},
+    {
+      params: {
+        user_id: parseInt(localStorage.getItem('userID')!),
+        comment_id: commentID,
+      },
+    },
+  );
+
+  const data = unpack<CommentData>(response.data);
+
+  return data;
+}
+
+export async function downvote(
+  handle: string,
+  postID: number,
+  commentID: number,
+) {
+  const response = await api.put(
+    `/z/${handle}/${postID}/comments/downvote`,
+    {},
+    {
+      params: {
+        user_id: parseInt(localStorage.getItem('userID')!),
+        comment_id: commentID,
+      },
+    },
+  );
+
+  const data = unpack<CommentData>(response.data);
+
+  return data;
+}
+
+export async function getReactionsFromID(handle: string, postID: number) {
+  const response = await api.get(`/z/${handle}/${postID}/comments/fill`, {
+    params: {
+      user_id: parseInt(localStorage.getItem('userID')!),
+    },
+  });
+
+  const data = unpack<ReactionData[]>(response.data);
+
+  return data;
+}
+
+export async function deleteUpvoteWithID(
+  handle: string,
+  postID: number,
+  commentID: number,
+) {
+  const response = await api.delete(`/z/${handle}/${postID}/comments/upvote`, {
+    params: {
+      user_id: parseInt(localStorage.getItem('userID')!),
+      comment_id: commentID,
+    },
+  });
+
+  const data = unpack<ReactionData[]>(response.data);
+
+  return data;
+}
+
+export async function deleteDownvoteWithID(
+  handle: string,
+  postID: number,
+  commentID: number,
+) {
+  const response = await api.delete(
+    `/z/${handle}/${postID}/comments/downvote`,
+    {
+      params: {
+        user_id: parseInt(localStorage.getItem('userID')!),
+        comment_id: commentID,
+      },
+    },
+  );
+
+  const data = unpack<ReactionData[]>(response.data);
 
   return data;
 }
