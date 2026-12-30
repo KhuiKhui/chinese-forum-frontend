@@ -55,3 +55,11 @@ Main directories/files to note:
 - `pages` contains the page structure as well as various layouts
 - `utils` contains useful utility functions such as ```cn()```.
 - `App.tsx` is the entry point of the website, as well as where the routes are defined.
+
+## Declaration of AI Use
+Claude was only used for brainstorming ideas and learning the ins-and-outs of Go and other tools. **Otherwise, AI was not used for any of the programming.**
+
+
+\
+_Made with love,\
+Khuat Dang Khoi_
