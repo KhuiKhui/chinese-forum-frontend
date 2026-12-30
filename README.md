@@ -1,75 +1,57 @@
-# React + TypeScript + Vite
+# Hanzi Market
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Hanzi Market is a web forum for learners of the Chinese language. The forum houses many topics related to language learning, studying tips, Chinese culture, and more. Users will be able to interact through posts and comments, which will have a built-in Hanzi-to-Pinyin converter to ease the reading process for beginners. The app is inspired by Reddit and Stack Exchange, as well as my own struggles in learning the Chinese language.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Topics, posts, and comments fully editable by the user using CRUD methods, provided they have the appropriate authorization.
+- Upvote/downvote system for posts and comments, as well as being able to follow topics.
+- Customizable interface, including but is not limited to: themes, language, simplified/traditional Chinese characters, …
+- Hanzi-to-Pinyin visual tool to help beginners read posts and comments.
 
-## React Compiler
+## Branches
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- ```main``` - Main production branch
+- ```dev``` - Main development branch
+- ```user-actions``` - WIP features such as adding posts, comments and reactions
+- ```i18n``` - WIP i18n features
 
-## Expanding the ESLint configuration
+## Setup
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Checkout to the ```user-actions``` branch for the most features available.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Create ```.env``` and fill it in with VITE_API_URL (can use ```VITE_API_URL="http://localhost:8000"``` for quick local setups)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Then run:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```shell
+pnpm i
+pnpm dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+## Navigating the code
+This is the current file structure of the ```user-actions``` branch.
 ```
+./
+├── public/
+├── src/
+│   ├── api/   
+│   ├── components/   
+│   ├── models/      
+│   ├── pages/    
+│   ├── utils/       
+│   ├── App.tsx      
+│   ├── index.css      
+│   ├── main.tsx      
+├── README.md
+├── package.json
+└── pnpm-lock.yaml
+```
+
+Main directories/files to note:
+- `api` contains the endpoints connecting to the back-end.
+- `components` contains the components that couldn't be resolved with just MUI, and needed to be isolated.
+- `models` contains the type definitions of the various structures the forum uses (e.g. Comments, Posts, Topics, ...)
+- `pages` contains the page structure as well as various layouts
+- `utils` contains useful utility functions such as ```cn()```.
+- `App.tsx` is the entry point of the website, as well as where the routes are defined.
